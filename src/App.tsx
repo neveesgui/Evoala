@@ -14,10 +14,15 @@ import { QuestsPage } from './pages/QuestsPage';
 import { ProfileTab } from './screens/ProfileTab';
 import type { CurriculumLesson } from './data/curriculum';
 
+interface ActiveLessonState {
+  lesson: CurriculumLesson;
+  unlockLessonIdsOnPass?: string[];
+}
+
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
   const [activeRoute, setActiveRoute] = useState<MainRoute>('learn');
-  const [activeLesson, setActiveLesson] = useState<CurriculumLesson | null>(null);
+  const [activeLessonState, setActiveLessonState] = useState<ActiveLessonState | null>(null);
   const { hasOnboarded } = useAppStore();
 
   if (showSplash) {
@@ -33,14 +38,24 @@ export default function App() {
   }
 
   /* Full-focus Lesson route renders OUTSIDE MainLayout (no sidebars or bottom bar) */
-  if (activeLesson) {
-    return <LessonPage lesson={activeLesson} onExit={() => setActiveLesson(null)} />;
+  if (activeLessonState) {
+    return (
+      <LessonPage
+        lesson={activeLessonState.lesson}
+        unlockLessonIdsOnPass={activeLessonState.unlockLessonIdsOnPass}
+        onExit={() => setActiveLessonState(null)}
+      />
+    );
   }
+
+  const handleSelectLesson = (lesson: CurriculumLesson, unlockIds?: string[]) => {
+    setActiveLessonState({ lesson, unlockLessonIdsOnPass: unlockIds });
+  };
 
   const renderPage = () => {
     switch (activeRoute) {
       case 'learn':
-        return <TrailsTab onSelectLesson={setActiveLesson} />;
+        return <TrailsTab onSelectLesson={handleSelectLesson} onNavigate={setActiveRoute} />;
       case 'leaderboard':
         return <LeaderboardPage />;
       case 'quests':
@@ -50,7 +65,7 @@ export default function App() {
       case 'gatekeeper':
         return <GatekeeperTab />;
       default:
-        return <TrailsTab onSelectLesson={setActiveLesson} />;
+        return <TrailsTab onSelectLesson={handleSelectLesson} onNavigate={setActiveRoute} />;
     }
   };
 

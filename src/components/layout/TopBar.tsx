@@ -26,7 +26,7 @@ export function TopBar() {
             className="w-2.5 h-2.5 rounded-full shrink-0"
             style={{ backgroundColor: activeUnit.accentColor }}
           />
-          <span className="font-display text-xs font-extrabold text-white truncate max-w-[105px]">
+          <span className="font-display text-xs font-black tracking-wide text-white truncate max-w-[105px]">
             {activeUnit.title}
           </span>
         </div>
@@ -34,13 +34,13 @@ export function TopBar() {
         {/* Counters + Sound Button */}
         <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
           <div className="flex items-center gap-1" title="Ofensiva">
-            <Flame size={17} fill="#FF9600" className="text-[#FF9600]" />
-            <span className="font-display text-xs font-extrabold text-[#FF9600]">{streak}</span>
+            <Flame size={18} strokeWidth={2.8} fill="#FF9600" className="text-[#FF9600]" />
+            <span className="font-display text-sm font-black tracking-wide text-[#FF9600]">{streak}</span>
           </div>
 
           <div className="flex items-center gap-1" title="XP">
-            <Sparkles size={16} fill="#FFC800" className="text-[#FFC800]" />
-            <span className="font-display text-xs font-extrabold text-[#FFC800]">{xp}</span>
+            <Sparkles size={17} strokeWidth={2.8} fill="#FFC800" className="text-[#FFC800]" />
+            <span className="font-display text-sm font-black tracking-wide text-[#FFC800]">{xp}</span>
           </div>
 
           <button
@@ -52,8 +52,8 @@ export function TopBar() {
             title="Folhas (Vidas)"
             className="flex items-center gap-1 cursor-pointer"
           >
-            <Leaf size={16} fill="#58CC02" className="text-[#58CC02]" />
-            <span className="font-display text-xs font-extrabold text-[#58CC02]">{leaves}</span>
+            <Leaf size={17} strokeWidth={2.8} fill="#58CC02" className="text-[#58CC02]" />
+            <span className="font-display text-sm font-black tracking-wide text-[#58CC02]">{leaves}</span>
           </button>
 
           <button

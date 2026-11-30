@@ -83,6 +83,8 @@ export interface BoundStoreState {
   recoverLeaf: (amount?: number) => void;
   refillLeaves: () => void;
   completeLesson: (lessonId: string, xpReward: number) => void;
+  unlockLessonsSilently: (lessonIds: string[]) => void;
+  syncInitialCalibration: (startingXp: number) => void;
   setActiveTrack: (trackId: string) => void;
   setKoalaMood: (mood: KoalaMood) => void;
   toggleSound: () => void;
@@ -147,6 +149,25 @@ export const useBoundStore = create<BoundStoreState>()(
             streak: isFirstTime ? state.streak + 1 : state.streak,
             koalaMood: 'happy',
           };
+        }),
+
+      unlockLessonsSilently: (lessonIds) =>
+        set((state) => {
+          const merged = new Set([...state.completedLessonIds, ...lessonIds]);
+          return {
+            completedLessonIds: Array.from(merged),
+          };
+        }),
+
+      syncInitialCalibration: (startingXp) =>
+        set({
+          xp: startingXp,
+          streak: 1,
+          leaves: MAX_LEAVES,
+          currentElo: getEloFromXp(startingXp),
+          dailyXpEarned: 0,
+          completedLessonIds: [],
+          koalaMood: 'happy',
         }),
 
       setActiveTrack: (trackId) => set({ activeTrackId: trackId }),

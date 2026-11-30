@@ -132,6 +132,7 @@ interface AppState {
   loseLeaf: () => void;
   refillEnergy: () => void;
   completeLesson: (lessonId: string, xpReward?: number, skillBoost?: Partial<BehavioralMetrics>) => void;
+  unlockLessonsSilently: (lessonIds: string[]) => void;
   recordGatekeeperSession: (record: Omit<GatekeeperRecord, 'id' | 'timestamp'>) => void;
   toggleSound: () => void;
   toggleDarkMode: () => void;
@@ -258,6 +259,14 @@ export const useAppStore = create<AppState>()(
             streak: isNew ? Math.max(1, state.streak + (state.completedLessons.length === 0 ? 0 : 1)) : state.streak,
             metrics: nextMetrics,
             weeklyXp: state.weeklyXp.map((w) => (w.isCurrent ? { ...w, xp: w.xp + earned } : w)),
+          };
+        }),
+
+      unlockLessonsSilently: (lessonIds) =>
+        set((state) => {
+          const merged = new Set([...state.completedLessons, ...lessonIds]);
+          return {
+            completedLessons: Array.from(merged),
           };
         }),
 

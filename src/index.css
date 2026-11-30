@@ -16,9 +16,9 @@
   --color-evoala-coral: #FF4B4B;
   --color-evoala-purple: #CE82FF;
 
-  /* Typography */
+  /* Typography — Rounded Flat Cartoon (Nunito) */
   --font-display: "Nunito", -apple-system, BlinkMacSystemFont, ui-rounded, sans-serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  --font-sans: "Nunito", -apple-system, BlinkMacSystemFont, ui-rounded, sans-serif;
 }
 
 @layer base {
@@ -27,9 +27,12 @@
     font-family: var(--font-sans);
     color: #F1F5F9;
     background-color: #131F24;
-    overflow-x: hidden;
+    min-height: 100%;
+    height: auto;
+    overflow-x: clip;
+    overflow-y: auto;
     -webkit-tap-highlight-color: transparent;
-    overscroll-behavior-y: none;
+    overscroll-behavior-y: auto;
   }
 
   h1,

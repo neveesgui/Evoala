@@ -29,7 +29,7 @@ export function ExitModal({ onConfirmExit }: ExitModalProps) {
             transition={{ type: 'spring', stiffness: 360, damping: 26 }}
             className="w-full max-w-[380px] tactile-card p-6 text-center"
           >
-            <CoalaMascot pose="sad" size={112} className="mx-auto mb-3" />
+            <CoalaMascot mood="sad" size={118} className="mx-auto mb-3" />
 
             <h2 className="font-display text-2xl font-black text-white mb-2">
               Espera, não vá!

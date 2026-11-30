@@ -369,6 +369,11 @@ function buildIntroMappingUnit(area: WorkAreaId): CurriculumUnit {
               isIdeal: true,
               feedback: 'Ótimo! Você investigou a data crítica real dele.',
             },
+            {
+              text: 'Se você aprovar hoje mesmo eu tento pedir prioridade, mas sem garantia nenhuma.',
+              isIdeal: false,
+              feedback: 'Cria pressão e insegurança sem mapear a real necessidade do cliente.',
+            },
           ],
         },
         {
@@ -411,6 +416,11 @@ function buildIntroMappingUnit(area: WorkAreaId): CurriculumUnit {
               text: 'Sinto muito por essa espera, Dona Lúcia. Entendo o cansaço — vou verificar agora exatamente sua posição na fila.',
               isIdeal: true,
               feedback: 'Acolheu o sentimento e assumiu ação imediata!',
+            },
+            {
+              text: 'O sistema aqui hoje travou duas vezes, então não depende de mim resolver rápido.',
+              isIdeal: false,
+              feedback: 'Transferir culpa não acolhe o paciente nem traz clareza.',
             },
           ],
         },
@@ -455,6 +465,11 @@ function buildIntroMappingUnit(area: WorkAreaId): CurriculumUnit {
               isIdeal: true,
               feedback: 'Excelente escuta ativa com segurança psicológica!',
             },
+            {
+              text: 'Ok, faz o que der até sexta e na segunda a gente vê o que sobrou.',
+              isIdeal: false,
+              feedback: 'Adiar a conversa mantém a ansiedade sem redistribuir prioridades.',
+            },
           ],
         },
         {
@@ -497,6 +512,11 @@ function buildIntroMappingUnit(area: WorkAreaId): CurriculumUnit {
               text: 'Entendo sua frustração, Camila. Qual ajuste de UX tem maior impacto para o usuário agora?',
               isIdeal: true,
               feedback: 'Validou o ponto e trouxe foco para impacto!',
+            },
+            {
+              text: 'Manda todas as telas no chat depois que eu coloco na fila quando sobrar tempo.',
+              isIdeal: false,
+              feedback: 'Parece descarte e mantém a falta de critério compartilhado.',
             },
           ],
         },
@@ -541,6 +561,11 @@ function buildIntroMappingUnit(area: WorkAreaId): CurriculumUnit {
               isIdeal: true,
               feedback: 'Acolheu a insegurança e isolou a dúvida real!',
             },
+            {
+              text: 'Calma, no final do módulo todo mundo acaba entendendo magicamente.',
+              isIdeal: false,
+              feedback: 'Minimiza a trava imediata sem investigar a dificuldade concreta.',
+            },
           ],
         },
         {
@@ -583,6 +608,11 @@ function buildIntroMappingUnit(area: WorkAreaId): CurriculumUnit {
               text: 'Embora seja minha primeira experiência formal, já organizei projetos práticos na faculdade aprendendo rápido com feedbacks.',
               isIdeal: true,
               feedback: 'Excelente! Transformou vivência prática em evidência real.',
+            },
+            {
+              text: 'Realmente nunca trabalhei nisso, então vou precisar que alguém me ensine tudo do zero.',
+              isIdeal: false,
+              feedback: 'Passa passividade excessiva sem mostrar protagonismo de aprendizado.',
             },
           ],
         },
@@ -665,6 +695,11 @@ function buildIntroMappingUnit(area: WorkAreaId): CurriculumUnit {
                     text: 'Faltam 15 minutos para fechar os últimos números — já tenho o resumo principal pronto para começarmos sem atraso.',
                     isIdeal: true,
                     feedback: 'Transparência + solução imediata transmitem segurança!',
+                  },
+                  {
+                    text: 'Estou tentando correr aqui, assim que terminar eu mando sem falta.',
+                    isIdeal: false,
+                    feedback: 'Vago e sem prazo claro — aumenta a insegurança do time.',
                   },
                 ],
               },
@@ -790,6 +825,11 @@ function buildIntroMappingUnit(area: WorkAreaId): CurriculumUnit {
                     text: 'Oi Marcos! Já estou na revisão final e te envio às 14h30 sem falta. Posso te mandar uma prévia agora?',
                     isIdeal: true,
                     feedback: 'Calma + prazo exato + proatividade desarmam a tensão!',
+                  },
+                  {
+                    text: 'Estou com várias outras urgências na fila hoje, manda quem cobrou esperar um pouco.',
+                    isIdeal: false,
+                    feedback: 'Falta empatia e não dá visibilidade sobre quando a entrega acontece.',
                   },
                 ],
               },
@@ -940,6 +980,11 @@ function buildPersonalizedCoreUnits(area: WorkAreaId): CurriculumUnit[] {
                       isIdeal: true,
                       feedback: 'Firmeza elegante! Você retomou a fala sem agressividade.',
                     },
+                    {
+                      text: 'Tá bom, fala você então já que sabe tudo.',
+                      isIdeal: false,
+                      feedback: 'Ironia passivo-agressiva contamina a reunião e cede seu espaço.',
+                    },
                   ],
                 },
                 {
@@ -1026,6 +1071,11 @@ function buildPersonalizedCoreUnits(area: WorkAreaId): CurriculumUnit[] {
                       isIdeal: true,
                       feedback: 'Postura de crescimento! Transformou crítica em direção clara.',
                     },
+                    {
+                      text: 'Ok, desculpa então — acho que não sirvo mesmo para apresentar isso.',
+                      isIdeal: false,
+                      feedback: 'Vitimização fecha o diálogo e não extrai aprendizado prático.',
+                    },
                   ],
                 },
                 {
@@ -1094,6 +1144,11 @@ function buildPersonalizedCoreUnits(area: WorkAreaId): CurriculumUnit[] {
                       text: 'Sim, sai dia 28 com os 3 pontos principais. O complemento extra ficaria para dia 5.',
                       isIdeal: true,
                       feedback: 'Direto ao ponto! Resposta clara logo na primeira frase.',
+                    },
+                    {
+                      text: 'Estamos fazendo o possível e espero que dê tempo antes de virar o mês.',
+                      isIdeal: false,
+                      feedback: 'Falta precisão executiva e compromete a tomada de decisão.',
                     },
                   ],
                 },
@@ -1209,6 +1264,11 @@ function buildPersonalizedCoreUnits(area: WorkAreaId): CurriculumUnit[] {
                       isIdeal: true,
                       feedback: 'Brilhante! Deu opções claras sem perder o respeito.',
                     },
+                    {
+                      text: 'Vou virar a noite para tentar entregar tudo sexta de qualquer jeito.',
+                      isIdeal: false,
+                      feedback: 'Sacrifica qualidade e cria precedente insustentável para o time.',
+                    },
                   ],
                 },
                 {
@@ -1292,6 +1352,11 @@ function buildPersonalizedCoreUnits(area: WorkAreaId): CurriculumUnit[] {
                       text: 'Entendo o impacto na nossa rotina, Bruno. Vamos fazer uma conversa rápida de 10 min com eles para construir uma saída viável.',
                       isIdeal: true,
                       feedback: 'Acolheu o impacto e tirou a briga do chat público!',
+                    },
+                    {
+                      text: 'Manda no grupo geral agora mesmo que você não concorda e marca o diretor.',
+                      isIdeal: false,
+                      feedback: 'Jogar lenha no chat público escala o atrito entre equipes.',
                     },
                   ],
                 },
@@ -1430,6 +1495,11 @@ function buildPersonalizedCoreUnits(area: WorkAreaId): CurriculumUnit[] {
                       text: 'Respira, Diego. Vamos dividir: você checa a causa principal, eu aviso os envolvidos com calma e em 5 minutos nos falamos.',
                       isIdeal: true,
                       feedback: 'Brilhante! Calma estruturada + divisão clara de papéis.',
+                    },
+                    {
+                      text: 'Manda tudo para o suporte agora porque eu também estou cheio de coisas aqui!',
+                      isIdeal: false,
+                      feedback: 'Empurrar em momento crítico amplia o caos e a sensação de abandono.',
                     },
                   ],
                 },

@@ -1,5 +1,6 @@
-import { BookOpen, Trophy, Target, User, Volume2, VolumeX } from 'lucide-react';
-import { EvoalaLogo } from '../EvoalaLogo';
+import { Volume2, VolumeX } from 'lucide-react';
+import { CoalaMascot } from '../CoalaMascot';
+import { NavIllustratedIcon } from '../nav/NavIcons';
 import { useBoundStore } from '../../stores/useBoundStore';
 import { useSoundEffects } from '../../hooks/useSoundEffects';
 
@@ -10,11 +11,12 @@ interface LeftSidebarProps {
   onNavigate: (route: MainRoute) => void;
 }
 
-const NAV_ITEMS: { id: MainRoute; label: string; icon: typeof BookOpen }[] = [
-  { id: 'learn', label: 'Aprender', icon: BookOpen },
-  { id: 'leaderboard', label: 'Ligas / Elos', icon: Trophy },
-  { id: 'quests', label: 'Missões', icon: Target },
-  { id: 'profile', label: 'Perfil', icon: User },
+const NAV_ITEMS: { id: MainRoute; label: string }[] = [
+  { id: 'learn', label: 'Aprender' },
+  { id: 'quests', label: 'Missões' },
+  { id: 'leaderboard', label: 'Ligas / Elos' },
+  { id: 'gatekeeper', label: 'Gatekeeper' },
+  { id: 'profile', label: 'Perfil' },
 ];
 
 export function LeftSidebar({ activeRoute, onNavigate }: LeftSidebarProps) {
@@ -32,21 +34,18 @@ export function LeftSidebar({ activeRoute, onNavigate }: LeftSidebarProps) {
             playClick();
             onNavigate('learn');
           }}
-          className="flex items-center gap-3 px-3 pb-7 w-full text-left cursor-pointer focus:outline-none"
+          className="flex items-center gap-3 px-2.5 pb-7 w-full text-left cursor-pointer focus:outline-none"
         >
-          <EvoalaLogo size={44} />
+          <CoalaMascot mood="idle" animated={false} size={46} />
           <span className="font-display text-2xl font-black tracking-tight text-white">
             EVO<span className="text-[#1CB0F6]">ALA</span>
           </span>
         </button>
 
-        {/* Navigation Links */}
+        {/* Navigation Links with Colorful Illustrated Icons */}
         <nav className="flex flex-col gap-2" aria-label="Navegação principal">
           {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const isActive =
-              activeRoute === item.id ||
-              (item.id === 'learn' && activeRoute === 'gatekeeper');
+            const isActive = activeRoute === item.id;
 
             return (
               <button
@@ -56,13 +55,13 @@ export function LeftSidebar({ activeRoute, onNavigate }: LeftSidebarProps) {
                   playClick();
                   onNavigate(item.id);
                 }}
-                className={`flex items-center gap-3.5 px-4 py-3 rounded-xl font-display text-sm font-extrabold uppercase tracking-wider transition-all cursor-pointer ${
+                className={`flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl font-display text-sm font-extrabold uppercase tracking-wider transition-all cursor-pointer ${
                   isActive
                     ? 'bg-sky-500/15 border-2 border-sky-400 text-sky-400'
                     : 'border-2 border-transparent text-slate-300 hover:bg-white/6 hover:text-white'
                 }`}
               >
-                <Icon size={21} strokeWidth={2.4} />
+                <NavIllustratedIcon id={item.id} size={28} />
                 <span>{item.label}</span>
               </button>
             );

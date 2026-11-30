@@ -21,17 +21,17 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-[#1CB0F6] text-[#07161F] border-2 border-[#38C6FF]/40 border-b-[#1484B8] hover:bg-[#31BCFF] shadow-[0_6px_18px_-4px_rgba(28,176,246,0.45)]',
+    'bg-[#1CB0F6] text-white border-2 border-[#1CB0F6] border-b-[#1484B8] hover:bg-[#2EC0FF]',
   secondary:
     'bg-[#1B2B34] text-white border-2 border-[#2F424C] border-b-[#101A1F] hover:bg-[#223540]',
   glass:
-    'backdrop-blur-md bg-white/15 text-white border border-white/25 border-b-white/30 hover:bg-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35)]',
+    'backdrop-blur-md bg-white/15 text-white border border-white/25 border-b-white/30 hover:bg-white/20',
   success:
-    'bg-[#58CC02] text-[#071908] border-2 border-[#76E022]/40 border-b-[#46A302] hover:bg-[#61DA06] shadow-[0_6px_18px_-4px_rgba(88,204,2,0.4)]',
+    'bg-[#58CC02] text-white border-2 border-[#58CC02] border-b-[#46A302] hover:bg-[#61DA06]',
   danger:
-    'bg-[#FF4B4B] text-white border-2 border-[#FF7070]/40 border-b-[#CC2929] hover:bg-[#FF5F5F] shadow-[0_6px_18px_-4px_rgba(255,75,75,0.4)]',
+    'bg-[#FF4B4B] text-white border-2 border-[#FF4B4B] border-b-[#CC2929] hover:bg-[#FF5F5F]',
   locked:
-    'bg-[#37464F] text-[#6B7E88] border-2 border-[#435560] border-b-[#243138] cursor-not-allowed',
+    'bg-[#37464F] text-[#52656D] border-2 border-[#37464F] border-b-[#243138] cursor-not-allowed',
   ghost:
     'bg-transparent text-slate-300 border-0 border-b-0 hover:bg-white/8 hover:text-white active:translate-y-0',
   sidebar:

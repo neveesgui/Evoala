@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useKey } from 'react-use';
-import { CoalaMascot, type CoalaPose } from '../CoalaMascot';
+import { CoalaMascot } from '../CoalaMascot';
 import type { KoalaMood } from '../../stores/useBoundStore';
 import type { SoftSkillQuestion } from '../../data/units';
 import { useSoundEffects } from '../../hooks/useSoundEffects';
@@ -16,12 +16,18 @@ interface ChallengeCardProps {
   onPrimaryAction: () => void;
 }
 
-const MOOD_TO_POSE: Record<KoalaMood, CoalaPose> = {
-  idle: 'waving',
-  thinking: 'thinking',
-  happy: 'thumbsUp',
-  sad: 'sad',
-};
+function getCartoonInstruction(question: SoftSkillQuestion): string {
+  if (question.context.includes('Diálogo')) {
+    return 'Como você responderia neste diálogo?';
+  }
+  if (question.context.includes('Leitura')) {
+    return 'Qual é a leitura emocional deste cenário?';
+  }
+  if (question.prompt.includes('Complete:')) {
+    return 'Complete a fala com assertividade:';
+  }
+  return 'Qual é a melhor resposta empática neste cenário?';
+}
 
 export function ChallengeCard({
   question,
@@ -57,60 +63,75 @@ export function ChallengeCard({
     [status, selectedOption, onPrimaryAction]
   );
 
+  const instructionTitle = getCartoonInstruction(question);
+
   return (
-    <div className="w-full max-w-[680px] mx-auto px-4 py-6 flex flex-col gap-6">
-      {/* Context Pill */}
-      <div>
-        <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#1CB0F6]/15 border border-[#1CB0F6]/35 text-[11px] font-extrabold uppercase tracking-wider text-[#38C6FF]">
+    <div className="w-full max-w-[600px] mx-auto px-4 py-3 flex flex-col justify-between gap-5 my-auto">
+      {/* Top Instruction Heading */}
+      <div className="space-y-2">
+        <span className="inline-flex items-center px-3 py-1 rounded-xl bg-sky-500/15 border-2 border-sky-500/40 text-[11px] font-black uppercase tracking-wider text-sky-400">
           {question.context}
         </span>
+        <h1 className="font-display text-xl sm:text-2xl font-black tracking-wide text-white leading-snug">
+          {instructionTitle}
+        </h1>
       </div>
 
-      {/* Koala Mascot + Liquid Glass Speech Bubble */}
+      {/* Coala Mascot + Cartoon Speech Bubble with Left Triangular Pointer */}
       <div className="flex items-center gap-4">
         <motion.div
           key={koalaMood}
-          initial={{ scale: 0.92, opacity: 0.8 }}
+          initial={{ scale: 0.92, opacity: 0.85 }}
           animate={{ scale: 1, opacity: 1 }}
-          transition={{ type: 'spring', stiffness: 320, damping: 22 }}
-          className="w-[84px] h-[84px] sm:w-[96px] sm:h-[96px] shrink-0 overflow-hidden flex items-center justify-center"
+          transition={{ type: 'spring', stiffness: 340, damping: 22 }}
+          className="w-28 h-28 sm:w-32 sm:h-32 shrink-0 flex items-center justify-center"
         >
-          <CoalaMascot pose={MOOD_TO_POSE[koalaMood]} size={84} />
+          <CoalaMascot
+            mood={koalaMood}
+            size={124}
+            className="w-28 h-28 sm:w-32 sm:h-32"
+          />
         </motion.div>
 
-        <div className="relative flex-1 bg-[#1B2B34] border-2 border-[#2C3E47] rounded-2xl rounded-tl-sm px-4 py-3.5 shadow-sm">
-          <h2 className="font-display text-base sm:text-lg font-extrabold text-white leading-snug">
+        <div className="relative flex-1 rounded-2xl border-2 border-[#37464F] bg-[#1A2B34] p-4">
+          {/* Left Pointer Triangle (Rabicho) */}
+          <div className="w-3.5 h-3.5 bg-[#1A2B34] border-l-2 border-b-2 border-[#37464F] rotate-45 absolute -left-[9px] top-1/2 -translate-y-1/2" />
+          <p className="relative z-10 font-bold text-base sm:text-lg text-white leading-snug">
             {question.prompt}
-          </h2>
+          </p>
         </div>
       </div>
 
-      {/* Tactile 3D Options Grid with Keyboard Shortcut Badges */}
+      {/* Tactile 3D Option Cards (3-4 Balanced Options) */}
       <div className="grid grid-cols-1 gap-3">
         {question.options.map((opt, idx) => {
           const isSelected = selectedOption === idx;
           const isCorrectChoice = idx === question.correctIndex;
 
           let cardClasses =
-            'bg-[#1B2B34] border-[#2F424C] border-b-[#101A1F] text-slate-100 hover:bg-[#223540]';
-          let badgeClasses = 'border-[#3A4F5B] text-slate-400';
+            'border-[#37464F] border-b-[#25323A] bg-[#131F24] hover:bg-[#1A2B34] text-white';
+          let badgeClasses = 'border-[#37464F] border-b-[#25323A] bg-[#1A2B34] text-[#778A96]';
 
           if (status === 'correct' && isCorrectChoice) {
             cardClasses =
-              'bg-[#58CC02]/15 border-[#58CC02] border-b-[#46A302] text-[#A8F56E]';
-            badgeClasses = 'border-[#58CC02] text-[#58CC02] bg-[#58CC02]/15';
+              'border-[#58CC02] border-b-[#46A302] bg-[#58CC02]/15 text-[#A8F56E]';
+            badgeClasses =
+              'border-[#58CC02] border-b-[#46A302] bg-[#58CC02]/20 text-[#58CC02]';
           } else if (status === 'wrong' && isSelected) {
             cardClasses =
-              'bg-[#FF4B4B]/15 border-[#FF4B4B] border-b-[#CC2929] text-[#FF9494]';
-            badgeClasses = 'border-[#FF4B4B] text-[#FF4B4B] bg-[#FF4B4B]/15';
+              'border-[#FF4B4B] border-b-[#CC2929] bg-[#FF4B4B]/15 text-[#FF9494]';
+            badgeClasses =
+              'border-[#FF4B4B] border-b-[#CC2929] bg-[#FF4B4B]/20 text-[#FF4B4B]';
           } else if (status === 'wrong' && isCorrectChoice) {
             cardClasses =
-              'bg-[#58CC02]/10 border-[#58CC02]/60 border-b-[#46A302]/60 text-[#A8F56E]';
-            badgeClasses = 'border-[#58CC02]/70 text-[#58CC02]';
+              'border-[#58CC02]/70 border-b-[#46A302]/70 bg-[#58CC02]/10 text-[#A8F56E]';
+            badgeClasses =
+              'border-[#58CC02]/70 border-b-[#46A302]/70 bg-[#58CC02]/15 text-[#58CC02]';
           } else if (isSelected) {
             cardClasses =
-              'bg-[#1CB0F6]/15 border-[#1CB0F6] border-b-[#1484B8] text-[#8CE0FF]';
-            badgeClasses = 'border-[#1CB0F6] text-[#38C6FF] bg-[#1CB0F6]/15';
+              'border-sky-400 border-b-sky-500 bg-sky-500/15 text-sky-300';
+            badgeClasses =
+              'border-sky-400 border-b-sky-500 bg-sky-500/20 text-sky-300';
           }
 
           return (
@@ -122,11 +143,11 @@ export function ChallengeCard({
                 playClick();
                 onSelect(idx);
               }}
-              className={`w-full text-left p-4 rounded-2xl border-2 border-b-4 active:border-b-2 active:translate-y-[2px] transition-all cursor-pointer disabled:cursor-default flex items-center justify-between gap-3 ${cardClasses}`}
+              className={`w-full text-left rounded-2xl border-2 border-b-[5px] active:border-b-2 active:translate-y-[3px] p-4 font-extrabold transition-all cursor-pointer disabled:cursor-default disabled:active:border-b-[5px] disabled:active:translate-y-0 flex items-center justify-between gap-3.5 ${cardClasses}`}
             >
-              <span className="text-sm sm:text-[15px] font-semibold leading-snug">{opt}</span>
+              <span className="text-sm sm:text-base leading-snug">{opt}</span>
               <span
-                className={`w-7 h-7 rounded-lg border-2 flex items-center justify-center font-display text-xs font-black shrink-0 ${badgeClasses}`}
+                className={`w-8 h-8 rounded-lg border-2 border-b-4 font-display font-black text-xs flex items-center justify-center shrink-0 ${badgeClasses}`}
               >
                 {idx + 1}
               </span>
@@ -135,9 +156,8 @@ export function ChallengeCard({
         })}
       </div>
 
-      <p className="hidden lg:block text-center text-[11px] font-semibold text-slate-500">
-        Dica: use as teclas <strong className="text-slate-300">1–4</strong> para escolher e{' '}
-        <strong className="text-slate-300">Enter</strong> para confirmar.
+      <p className="hidden lg:block text-center text-xs font-extrabold text-[#52656D]">
+        Atalhos: teclas <span className="text-slate-300">1–{question.options.length}</span> para selecionar • <span className="text-slate-300">Enter</span> para verificar
       </p>
     </div>
   );

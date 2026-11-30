@@ -16,7 +16,7 @@ interface MainLayoutProps {
  */
 export function MainLayout({ activeRoute, onNavigate, children }: MainLayoutProps) {
   return (
-    <div className="min-h-[100dvh] w-full bg-[#131F24] text-[#F1F5F9] overflow-x-hidden">
+    <div className="min-h-screen w-full bg-[#131F24] text-[#F1F5F9] overflow-x-clip">
       {/* Desktop Left Sidebar */}
       <LeftSidebar activeRoute={activeRoute} onNavigate={onNavigate} />
 

@@ -8,6 +8,7 @@ import {
   type WorkAreaId,
   type BehavioralMetrics,
 } from '../store/useAppStore';
+import { useBoundStore } from '../stores/useBoundStore';
 import { WORK_AREAS, getAreaMeta } from '../data/curriculum';
 import { CoalaMascot } from './CoalaMascot';
 import { EvoalaLogo } from './EvoalaLogo';
@@ -735,15 +736,16 @@ export default function OnboardingScreen() {
                   variant="blue"
                   size="lg"
                   fullWidth
-                  onClick={() =>
+                  onClick={() => {
+                    useBoundStore.getState().syncInitialCalibration(calibration.startingXp);
                     completeQuickOnboarding(
                       name,
                       calibration.startingXp,
                       calibration.level,
                       selectedArea || 'gestao',
                       calibratedMetrics
-                    )
-                  }
+                    );
+                  }}
                 >
                   <CheckCircle2 size={19} strokeWidth={2.8} /> Começar Minha Trilha
                 </TactileButton>

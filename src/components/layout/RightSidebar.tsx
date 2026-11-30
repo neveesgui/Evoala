@@ -73,20 +73,20 @@ export function RightSidebar({ onNavigate }: RightSidebarProps) {
               className="w-3 h-3 rounded-full shrink-0"
               style={{ backgroundColor: activeUnit.accentColor }}
             />
-            <span className="font-display text-xs font-extrabold text-white truncate max-w-[110px]">
+            <span className="font-display text-xs font-black tracking-wide text-white truncate max-w-[110px]">
               {activeUnit.title}
             </span>
           </div>
 
           <div className="flex items-center gap-3.5 shrink-0">
             <div className="flex items-center gap-1" title="Ofensiva">
-              <Flame size={18} fill="#FF9600" className="text-[#FF9600]" />
-              <span className="font-display text-sm font-extrabold text-[#FF9600]">{streak}</span>
+              <Flame size={19} strokeWidth={2.8} fill="#FF9600" className="text-[#FF9600]" />
+              <span className="font-display text-sm font-black tracking-wide text-[#FF9600]">{streak}</span>
             </div>
 
             <div className="flex items-center gap-1" title="XP Total">
-              <Sparkles size={17} fill="#FFC800" className="text-[#FFC800]" />
-              <span className="font-display text-sm font-extrabold text-[#FFC800]">{xp}</span>
+              <Sparkles size={18} strokeWidth={2.8} fill="#FFC800" className="text-[#FFC800]" />
+              <span className="font-display text-sm font-black tracking-wide text-[#FFC800]">{xp}</span>
             </div>
 
             <button
@@ -98,8 +98,8 @@ export function RightSidebar({ onNavigate }: RightSidebarProps) {
               title="Folhas (Vidas)"
               className="flex items-center gap-1 cursor-pointer"
             >
-              <Leaf size={17} fill="#58CC02" className="text-[#58CC02]" />
-              <span className="font-display text-sm font-extrabold text-[#58CC02]">{leaves}</span>
+              <Leaf size={18} strokeWidth={2.8} fill="#58CC02" className="text-[#58CC02]" />
+              <span className="font-display text-sm font-black tracking-wide text-[#58CC02]">{leaves}</span>
             </button>
           </div>
         </div>

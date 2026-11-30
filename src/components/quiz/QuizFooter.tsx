@@ -1,5 +1,4 @@
-import { CheckCircle2, XCircle } from 'lucide-react';
-import { Button } from '../ui/Button';
+import { Check, X } from 'lucide-react';
 import type { QuizStatus } from './ChallengeCard';
 
 interface QuizFooterProps {
@@ -12,31 +11,29 @@ interface QuizFooterProps {
 export function QuizFooter({ status, disabled, explanation, onAction }: QuizFooterProps) {
   const containerTheme =
     status === 'correct'
-      ? 'bg-[#122B18] border-[#58CC02]/45'
+      ? 'bg-[#142D1A] border-[#58CC02]'
       : status === 'wrong'
-        ? 'bg-[#2E161B] border-[#FF4B4B]/45'
-        : 'bg-[#131F24] border-[#23323A]';
+        ? 'bg-[#33181D] border-[#FF4B4B]'
+        : 'bg-[#131F24] border-[#26363F]';
 
   return (
     <footer
-      className={`w-full border-t-2 min-h-[100px] lg:h-[120px] px-4 py-4 pb-safe shrink-0 transition-colors ${containerTheme}`}
+      className={`w-full border-t-2 px-4 py-4 sm:py-5 pb-safe shrink-0 transition-colors ${containerTheme}`}
     >
-      <div className="max-w-[1140px] h-full mx-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-        {/* Status Message */}
+      <div className="max-w-[900px] mx-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+        {/* Feedback Status Banner */}
         <div className="flex-1 min-w-0">
           {status === 'correct' && (
-            <div className="flex items-start gap-3">
-              <CheckCircle2
-                size={28}
-                strokeWidth={2.5}
-                className="text-[#58CC02] shrink-0 mt-0.5"
-              />
+            <div className="flex items-center gap-3.5">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#58CC02] border-b-4 border-[#46A302] flex items-center justify-center shrink-0">
+                <Check size={30} strokeWidth={3.5} className="text-white" />
+              </div>
               <div className="min-w-0">
-                <p className="font-display text-lg font-black text-[#58CC02] leading-tight">
-                  Excelente postura!
+                <p className="font-display text-xl font-black tracking-wide text-[#58CC02] leading-tight">
+                  Excelente!
                 </p>
                 {explanation && (
-                  <p className="text-xs sm:text-sm font-medium text-emerald-100/85 mt-0.5 line-clamp-2">
+                  <p className="text-xs sm:text-sm font-bold text-emerald-100/90 mt-0.5 line-clamp-2">
                     {explanation}
                   </p>
                 )}
@@ -45,18 +42,16 @@ export function QuizFooter({ status, disabled, explanation, onAction }: QuizFoot
           )}
 
           {status === 'wrong' && (
-            <div className="flex items-start gap-3">
-              <XCircle
-                size={28}
-                strokeWidth={2.5}
-                className="text-[#FF4B4B] shrink-0 mt-0.5"
-              />
+            <div className="flex items-center gap-3.5">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#FF4B4B] border-b-4 border-[#CC2929] flex items-center justify-center shrink-0">
+                <X size={30} strokeWidth={3.5} className="text-white" />
+              </div>
               <div className="min-w-0">
-                <p className="font-display text-lg font-black text-[#FF5E5E] leading-tight">
-                  Quase lá — reveja a abordagem
+                <p className="font-display text-xl font-black tracking-wide text-[#FF5E5E] leading-tight">
+                  Quase lá!
                 </p>
                 {explanation && (
-                  <p className="text-xs sm:text-sm font-medium text-rose-100/85 mt-0.5 line-clamp-2">
+                  <p className="text-xs sm:text-sm font-bold text-rose-100/90 mt-0.5 line-clamp-2">
                     {explanation}
                   </p>
                 )}
@@ -65,51 +60,51 @@ export function QuizFooter({ status, disabled, explanation, onAction }: QuizFoot
           )}
         </div>
 
-        {/* Action Button */}
+        {/* Wide Tactile Cartoon 3D Button */}
         <div className="sm:ml-auto shrink-0">
           {status === 'none' && (
-            <Button
-              variant="primary"
-              size="lg"
+            <button
+              type="button"
               disabled={disabled}
               onClick={onAction}
-              className="w-full sm:w-auto sm:min-w-[180px]"
+              className={`w-full sm:w-auto sm:min-w-[200px] rounded-2xl border-2 border-b-[5px] py-4 px-8 font-display font-black uppercase tracking-wider text-base transition-all cursor-pointer ${
+                disabled
+                  ? 'bg-[#37464F] border-[#37464F] border-b-[#263238] text-[#52656D] cursor-not-allowed'
+                  : 'bg-sky-500 border-sky-500 border-b-sky-600 text-white hover:bg-sky-400 active:border-b-2 active:translate-y-[3px]'
+              }`}
             >
-              Verificar
-            </Button>
+              VERIFICAR
+            </button>
           )}
 
           {status === 'correct' && (
-            <Button
-              variant="success"
-              size="lg"
+            <button
+              type="button"
               onClick={onAction}
-              className="w-full sm:w-auto sm:min-w-[180px]"
+              className="w-full sm:w-auto sm:min-w-[200px] rounded-2xl border-2 border-[#58CC02] border-b-[5px] border-b-[#46A302] bg-[#58CC02] hover:bg-[#61DA06] text-white py-4 px-8 font-display font-black uppercase tracking-wider text-base active:border-b-2 active:translate-y-[3px] transition-all cursor-pointer"
             >
-              Continuar
-            </Button>
+              CONTINUAR
+            </button>
           )}
 
           {status === 'wrong' && (
-            <Button
-              variant="danger"
-              size="lg"
+            <button
+              type="button"
               onClick={onAction}
-              className="w-full sm:w-auto sm:min-w-[200px]"
+              className="w-full sm:w-auto sm:min-w-[210px] rounded-2xl border-2 border-[#FF4B4B] border-b-[5px] border-b-[#CC2929] bg-[#FF4B4B] hover:bg-[#FF5F5F] text-white py-4 px-8 font-display font-black uppercase tracking-wider text-base active:border-b-2 active:translate-y-[3px] transition-all cursor-pointer"
             >
-              Tentar Novamente
-            </Button>
+              TENTAR NOVAMENTE
+            </button>
           )}
 
           {status === 'completed' && (
-            <Button
-              variant="success"
-              size="lg"
+            <button
+              type="button"
               onClick={onAction}
-              className="w-full sm:w-auto sm:min-w-[180px]"
+              className="w-full sm:w-auto sm:min-w-[200px] rounded-2xl border-2 border-[#58CC02] border-b-[5px] border-b-[#46A302] bg-[#58CC02] hover:bg-[#61DA06] text-white py-4 px-8 font-display font-black uppercase tracking-wider text-base active:border-b-2 active:translate-y-[3px] transition-all cursor-pointer"
             >
-              Continuar
-            </Button>
+              CONTINUAR
+            </button>
           )}
         </div>
       </div>

@@ -33,7 +33,7 @@ export function LeavesModal({ onPracticeRecover, onExitToLearn }: LeavesModalPro
             transition={{ type: 'spring', stiffness: 360, damping: 26 }}
             className="w-full max-w-[390px] tactile-card p-6 text-center"
           >
-            <CoalaMascot pose="sad" size={114} className="mx-auto mb-3" />
+            <CoalaMascot mood="sad" size={118} className="mx-auto mb-3" />
 
             <div className="inline-flex items-center gap-1.5 bg-[#58CC02]/15 text-[#58CC02] px-3 py-1 rounded-full text-xs font-extrabold mb-2">
               <Leaf size={14} fill="#58CC02" /> Sem folhas disponíveis

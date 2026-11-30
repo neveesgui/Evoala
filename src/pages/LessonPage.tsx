@@ -11,6 +11,7 @@ import { LeavesModal } from '../components/modals/LeavesModal';
 import { CoalaMascot } from '../components/CoalaMascot';
 import { Button } from '../components/ui/Button';
 import { useBoundStore } from '../stores/useBoundStore';
+import { useAppStore } from '../store/useAppStore';
 import { useModalStore } from '../stores/useModalStore';
 import { useSoundEffects } from '../hooks/useSoundEffects';
 import type { SoftSkillQuestion, UnitLessonNode } from '../data/units';
@@ -18,6 +19,7 @@ import type { CurriculumLesson } from '../data/curriculum';
 
 export interface LessonPageProps {
   lesson: UnitLessonNode | CurriculumLesson;
+  unlockLessonIdsOnPass?: string[];
   onExit: () => void;
 }
 
@@ -82,7 +84,7 @@ function extractQuestions(lesson: UnitLessonNode | CurriculumLesson): SoftSkillQ
   return [];
 }
 
-export function LessonPage({ lesson, onExit }: LessonPageProps) {
+export function LessonPage({ lesson, unlockLessonIdsOnPass, onExit }: LessonPageProps) {
   const { width, height } = useWindowSize();
   const leaves = useBoundStore((s) => s.leaves);
   const koalaMood = useBoundStore((s) => s.koalaMood);
@@ -140,6 +142,7 @@ export function LessonPage({ lesson, onExit }: LessonPageProps) {
       } else {
         setStatus('wrong');
         loseLeaf();
+        useAppStore.getState().loseLeaf();
         playWrong();
       }
       return;
@@ -162,6 +165,17 @@ export function LessonPage({ lesson, onExit }: LessonPageProps) {
         setIsFinished(true);
         setStatus('completed');
         completeLesson(lesson.id, lesson.xpReward);
+        useAppStore
+          .getState()
+          .completeLesson(
+            lesson.id,
+            lesson.xpReward,
+            'skillBoost' in lesson ? lesson.skillBoost : undefined
+          );
+        if (unlockLessonIdsOnPass && unlockLessonIdsOnPass.length > 0) {
+          useBoundStore.getState().unlockLessonsSilently(unlockLessonIdsOnPass);
+          useAppStore.getState().unlockLessonsSilently(unlockLessonIdsOnPass);
+        }
         playComplete();
       }
     }
@@ -178,8 +192,8 @@ export function LessonPage({ lesson, onExit }: LessonPageProps) {
     currentIndex,
     questions.length,
     completeLesson,
-    lesson.id,
-    lesson.xpReward,
+    lesson,
+    unlockLessonIdsOnPass,
     playComplete,
   ]);
 
@@ -204,7 +218,7 @@ export function LessonPage({ lesson, onExit }: LessonPageProps) {
             transition={{ type: 'spring', stiffness: 300, damping: 20 }}
             className="mb-4"
           >
-            <CoalaMascot pose="celebrating" size={160} />
+            <CoalaMascot mood="happy" size={164} />
           </motion.div>
 
           <h1 className="font-display text-3xl sm:text-4xl font-black text-[#FFC800] mb-2">
@@ -262,7 +276,7 @@ export function LessonPage({ lesson, onExit }: LessonPageProps) {
         totalChallenges={questions.length}
       />
 
-      <main className="flex-1 flex items-center justify-center overflow-y-auto py-4">
+      <main className="flex-1 flex flex-col justify-center overflow-y-auto py-2">
         <AnimatePresence mode="wait">
           {currentQuestion && (
             <motion.div
@@ -271,7 +285,7 @@ export function LessonPage({ lesson, onExit }: LessonPageProps) {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -24 }}
               transition={{ duration: 0.2 }}
-              className="w-full"
+              className="w-full flex-1 flex flex-col justify-center"
             >
               <ChallengeCard
                 question={currentQuestion}

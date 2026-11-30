@@ -11,34 +11,22 @@ export interface ProgressBarProps {
   ariaLabel?: string;
 }
 
-const FILL_CLASSES: Record<ProgressBarVariant, { bar: string; glow: string }> = {
-  blue: {
-    bar: 'bg-[#1CB0F6]',
-    glow: 'bg-[#9BE2FF] shadow-[0_0_12px_3px_rgba(41,182,246,0.9)]',
-  },
-  green: {
-    bar: 'bg-[#58CC02]',
-    glow: 'bg-[#B8FF7A] shadow-[0_0_12px_3px_rgba(88,204,2,0.9)]',
-  },
-  gold: {
-    bar: 'bg-[#FFC800]',
-    glow: 'bg-[#FFF099] shadow-[0_0_12px_3px_rgba(255,200,0,0.9)]',
-  },
-  purple: {
-    bar: 'bg-[#CE82FF]',
-    glow: 'bg-[#F0D4FF] shadow-[0_0_12px_3px_rgba(206,130,255,0.9)]',
-  },
+const FILL_CLASSES: Record<ProgressBarVariant, string> = {
+  blue: 'bg-sky-500',
+  green: 'bg-[#58CC02]',
+  gold: 'bg-[#FFC800]',
+  purple: 'bg-[#9B51E0]',
 };
 
 const HEIGHT_CLASSES = {
-  sm: 'h-2.5',
+  sm: 'h-3',
   md: 'h-4',
   lg: 'h-5',
 };
 
 /**
- * Elastic Duolingo-inspired ProgressBar with Framer Motion spring physics
- * and a luminous leading-edge tip highlight.
+ * Flat-Cartoon Duolingo ProgressBar with Framer Motion spring physics
+ * and crisp upper cartoon shine band inside the fill.
  */
 export function ProgressBar({
   value,
@@ -48,7 +36,7 @@ export function ProgressBar({
   ariaLabel = 'Progresso',
 }: ProgressBarProps) {
   const clamped = Math.max(0, Math.min(100, value));
-  const styles = FILL_CLASSES[variant];
+  const fillClass = FILL_CLASSES[variant];
 
   return (
     <div
@@ -57,24 +45,14 @@ export function ProgressBar({
       aria-valuenow={Math.round(clamped)}
       aria-valuemin={0}
       aria-valuemax={100}
-      className={`w-full ${HEIGHT_CLASSES[height]} rounded-full bg-[#24353E] overflow-hidden relative ${className}`}
+      className={`w-full ${HEIGHT_CLASSES[height]} rounded-full bg-[#37464F] overflow-hidden relative ${className}`}
     >
       <motion.div
         initial={false}
         animate={{ width: `${clamped}%` }}
         transition={{ type: 'spring', stiffness: 120, damping: 18 }}
-        className={`h-full rounded-full relative ${styles.bar}`}
-      >
-        {/* Top subtle gloss band */}
-        <div className="absolute top-[2px] left-2 right-2 h-[30%] rounded-full bg-white/30 pointer-events-none" />
-
-        {/* Subtle glowing tip when advancing */}
-        {clamped > 4 && (
-          <span
-            className={`absolute right-0.5 top-1/2 -translate-y-1/2 w-2.5 h-[70%] rounded-full pointer-events-none ${styles.glow}`}
-          />
-        )}
-      </motion.div>
+        className={`h-full rounded-full relative overflow-hidden ${fillClass} after:content-[''] after:block after:h-1.5 after:mx-2 after:mt-1 after:rounded-full after:bg-white/30`}
+      />
     </div>
   );
 }
