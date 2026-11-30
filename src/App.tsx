@@ -1,25 +1,24 @@
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useAppStore } from './store/useAppStore';
-import TopHeader from './components/TopHeader';
-import NavigationBar, { type AppTabId } from './components/NavigationBar';
-import LessonPlayer from './components/LessonPlayer';
+import { MainLayout } from './components/layout/MainLayout';
+import type { MainRoute } from './components/layout/LeftSidebar';
+import { LessonPage } from './pages/LessonPage';
+import { LeavesModal } from './components/modals/LeavesModal';
 import OnboardingScreen from './components/OnboardingScreen';
 import SplashScreen from './components/SplashScreen';
-import { SkyBackground } from './components/ui/TactileUI';
 import { TrailsTab } from './screens/TrailsTab';
 import { GatekeeperTab } from './screens/GatekeeperTab';
-import { LeagueTab } from './screens/LeagueTab';
-import { EvolutionTab } from './screens/EvolutionTab';
+import { LeaderboardPage } from './pages/LeaderboardPage';
+import { QuestsPage } from './pages/QuestsPage';
 import { ProfileTab } from './screens/ProfileTab';
 import type { CurriculumLesson } from './data/curriculum';
 
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
-  const [activeTab, setActiveTab] = useState<AppTabId>('trail');
+  const [activeRoute, setActiveRoute] = useState<MainRoute>('learn');
   const [activeLesson, setActiveLesson] = useState<CurriculumLesson | null>(null);
   const { hasOnboarded } = useAppStore();
-  const mainRef = useRef<HTMLElement | null>(null);
 
   if (showSplash) {
     return (
@@ -33,65 +32,45 @@ export default function App() {
     return <OnboardingScreen />;
   }
 
-  const handleSelectUnit = (unitId: string) => {
-    setActiveTab('trail');
-    setTimeout(() => {
-      const target = document.getElementById(`unit-${unitId}`);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }, 80);
-  };
+  /* Full-focus Lesson route renders OUTSIDE MainLayout (no sidebars or bottom bar) */
+  if (activeLesson) {
+    return <LessonPage lesson={activeLesson} onExit={() => setActiveLesson(null)} />;
+  }
 
-  const renderTab = () => {
-    switch (activeTab) {
-      case 'trail':
+  const renderPage = () => {
+    switch (activeRoute) {
+      case 'learn':
         return <TrailsTab onSelectLesson={setActiveLesson} />;
-      case 'gatekeeper':
-        return <GatekeeperTab />;
-      case 'league':
-        return <LeagueTab />;
-      case 'evolution':
-        return <EvolutionTab />;
+      case 'leaderboard':
+        return <LeaderboardPage />;
+      case 'quests':
+        return <QuestsPage onNavigate={setActiveRoute} />;
       case 'profile':
         return <ProfileTab />;
+      case 'gatekeeper':
+        return <GatekeeperTab />;
       default:
         return <TrailsTab onSelectLesson={setActiveLesson} />;
     }
   };
 
   return (
-    <div className="min-h-[100dvh] w-full relative flex justify-center overflow-x-hidden bg-[#131F24]">
-      <SkyBackground />
-
-      {/* Centered Mobile-First App Column on Uniform Solid #131F24 */}
-      <div className="w-full max-w-[480px] mx-auto h-[100dvh] flex flex-col relative z-10 bg-[#131F24]">
-        <TopHeader onSelectUnit={handleSelectUnit} />
-
-        <main
-          ref={mainRef}
-          className="flex-1 overflow-y-auto overflow-x-hidden scroll-smooth no-scrollbar"
-        >
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeTab}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.18, ease: 'easeOut' }}
-              className="min-h-full"
-            >
-              {renderTab()}
-            </motion.div>
-          </AnimatePresence>
-        </main>
-
-        <NavigationBar activeTab={activeTab} setActiveTab={setActiveTab} />
-
-        {activeLesson && (
-          <LessonPlayer lesson={activeLesson} onClose={() => setActiveLesson(null)} />
-        )}
-      </div>
-    </div>
+    <>
+      <MainLayout activeRoute={activeRoute} onNavigate={setActiveRoute}>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeRoute}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.16, ease: 'easeOut' }}
+            className="min-h-full"
+          >
+            {renderPage()}
+          </motion.div>
+        </AnimatePresence>
+      </MainLayout>
+      <LeavesModal />
+    </>
   );
 }

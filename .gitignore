@@ -12,6 +12,11 @@ dist
 dist-ssr
 *.local
 
+# Environment & temporary reference clones
+.env
+.env.*
+.tmp-refs/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
